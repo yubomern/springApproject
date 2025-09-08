@@ -1,0 +1,17 @@
+package com.sixint.dscatalog.repositories;
+
+import com.sixint.dscatalog.entities.Task;
+import org.springframework.data.repository.CrudRepository;
+
+import java.util.List;
+
+public interface TaskRepository extends CrudRepository<Task, Long> {
+    List<Task> findByProjectIdentifierOrderByPriority(String id);
+
+    // find task by project sequence
+    Task findByProjectSequence(String sequence);
+
+    // find all task of a user
+    List<Task> findByUserEmail(String email);
+}
+
